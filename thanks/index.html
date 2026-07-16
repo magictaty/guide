@@ -1,10 +1,173 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta charset="UTF-8"><title>Спасибо!</title></head>
-<body style="font-family: sans-serif; text-align:center; padding-top: 50px;">
-  <h2>Спасибо! Осталось на один клик получить гайд 👇</h2>
-  <p>Выберите удобный мессенджер:</p>
-  <a href="https://max.ru/id701709703212_1_bot" style="display:inline-block;margin:10px;padding:14px 24px;background:#7C4DFF;color:#fff;text-decoration:none;border-radius:8px;">Открыть в MAX</a>
-  <a href="https://t.me/pomoschniik_bot" style="display:inline-block;margin:10px;padding:14px 24px;background:#229ED9;color:#fff;text-decoration:none;border-radius:8px;">Открыть в Telegram</a>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Спасибо! — Татьяна Синельникова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --text: #f0f0f5;
+    --muted: rgba(240,240,245,.65);
+    --line: rgba(255,255,255,.1);
+    --cyan: #00d4ff;
+    --shadow: 0 24px 70px rgba(0,0,0,.5);
+    --r2: 28px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: hidden; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  /* noise overlay, как на основном сайте */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .22;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at 60% 0%, rgba(0,212,255,.14), transparent 50%),
+      radial-gradient(ellipse at 0% 100%, rgba(0,212,255,.07), transparent 45%);
+  }
+
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 560px;
+    border: 1px solid rgba(0,212,255,.3);
+    background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+    border-radius: var(--r2);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 40px rgba(0,212,255,.08), var(--shadow);
+    padding: 56px 48px;
+    text-align: center;
+  }
+
+  .check-badge {
+    width: 72px; height: 72px; margin: 0 auto 26px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--cyan); color: #050810;
+    box-shadow: 0 0 40px rgba(0,212,255,.45), 0 12px 30px rgba(0,0,0,.3);
+  }
+  .check-badge svg { width: 34px; height: 34px; stroke: #050810; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(0,212,255,.35); background: rgba(0,212,255,.08);
+    border-radius: 999px; padding: 7px 16px;
+    font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 20px;
+  }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); position: relative; flex-shrink: 0; }
+  .pulse::after {
+    content: ""; position: absolute; inset: -3px; border-radius: 50%;
+    border: 1.5px solid var(--cyan); animation: ripple 1.8s ease-out infinite; opacity: 0;
+  }
+  @keyframes ripple { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2); opacity: 0; } }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.08; letter-spacing: -.03em; font-weight: 900;
+    margin-bottom: 14px;
+  }
+  h1 .gradient-text {
+    background: linear-gradient(100deg, var(--cyan) 0%, #fff 50%, var(--cyan) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .lead {
+    color: var(--muted); font-size: clamp(14px, 1.8vw, 16px); line-height: 1.6;
+    max-width: 420px; margin: 0 auto 34px;
+  }
+
+  .btn-group { display: flex; flex-direction: column; gap: 14px; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 14px 24px;
+    border-radius: 999px; border: 1.5px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.07);
+    color: var(--text); cursor: pointer; transition: .22s ease;
+    font-size: 16px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+
+  .btn.primary {
+    background: var(--cyan); color: #050810;
+    font-weight: 800; border: none;
+    box-shadow: 0 0 30px rgba(0,212,255,.35), 0 12px 30px rgba(0,0,0,.25);
+  }
+  .btn.primary:hover { background: #20dcff; box-shadow: 0 0 40px rgba(0,212,255,.5); }
+
+  .btn.outline { background: transparent; border-color: var(--cyan); color: var(--cyan); }
+  .btn.outline:hover { background: rgba(0,212,255,.08); }
+
+  .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .footnote {
+    margin-top: 30px; font-size: 12px; color: rgba(240,240,245,.4);
+  }
+
+  /* ───── ПЛАНШЕТ ───── */
+  @media (max-width: 1024px) {
+    .card { max-width: 480px; padding: 48px 38px; }
+  }
+
+  /* ───── МОБИЛЬНЫЙ ───── */
+  @media (max-width: 640px) {
+    body { padding: 16px; }
+    .card { padding: 40px 24px; border-radius: 22px; }
+    .check-badge { width: 60px; height: 60px; margin-bottom: 20px; }
+    .check-badge svg { width: 28px; height: 28px; }
+    .lead { margin-bottom: 28px; }
+    .btn { min-height: 52px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="hero-tag"><span class="pulse"></span>Последний шаг</div>
+
+    <div class="check-badge">
+      <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+
+    <h1>Спасибо!<br><span class="gradient-text">Остался один клик</span></h1>
+    <p class="lead">Выберите удобный мессенджер — и гайд придёт вам прямо в чат</p>
+
+    <div class="btn-group">
+      <a href="https://max.ru/id701709703212_1_bot" class="btn primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Открыть в MAX
+      </a>
+      <a href="https://t.me/pomoschniik_bot" class="btn outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Открыть в Telegram
+      </a>
+    </div>
+
+    <p class="footnote">Гайд отправится автоматически после перехода</p>
+  </div>
+
 </body>
 </html>
