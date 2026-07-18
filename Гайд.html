@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что ИИ уже видит в вашем бизнесе — интерактивный бизнес-аудит</title>
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --bg2: #0f1016;
+    --bg3: #13141a;
+    --card: rgba(255,255,255,.06);
+    --card2: rgba(255,255,255,.09);
+    --text: #f0f0f5;
+    --muted: rgba(240,240,245,.62);
+    --line: rgba(255,255,255,.1);
+    --cyan: #00d4ff;
+    --cyan2: #00a8cc;
+    --cyan-glow: rgba(0,212,255,.18);
+    --violet: #b389f9;
+    --green: #2ed191;
+    --shadow: 0 24px 70px rgba(0,0,0,.5);
+    --r: 20px;
+    --r2: 28px;
+    --max: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(700px 400px at 15% -5%, var(--cyan-glow), transparent 60%),
+      radial-gradient(600px 400px at 100% 10%, rgba(0,212,255,.08), transparent 60%);
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 28px 0 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--cyan); color: #050810; font-weight: 900;
+    display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
+  }
+  .brand-name { font-weight: 800; font-size: 15px; }
+  .brand-sub { color: var(--muted); font-size: 12px; margin-top: 1px; }
+
+  /* ── HERO ── */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--cyan); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .eyebrow::before { content: ''; width: 16px; height: 1.5px; background: var(--cyan); }
+  h1 {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 900; letter-spacing: -.03em;
+    line-height: 1.08; margin: 16px 0 14px;
+  }
+  h1 .accent { color: var(--cyan); }
+  .lead { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 620px; }
+
+  .promise-banner {
+    display: flex; align-items: center; gap: 12px; margin-top: 20px;
+    padding: 16px 20px; border-radius: 16px; max-width: 620px;
+    background: linear-gradient(135deg, rgba(0,212,255,.14), rgba(0,212,255,.05));
+    border: 1px solid rgba(0,212,255,.35);
+    font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.4;
+  }
+  .promise-icon { font-size: 20px; flex-shrink: 0; }
+
+  /* ── STEPS STRIP ── */
+  .steps-strip {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+    margin: 28px 0 8px;
+  }
+  .step-chip {
+    padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card); font-size: 13px; color: var(--muted); line-height: 1.5;
+  }
+  .step-chip b { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+
+  /* ── INPUT CARD ── */
+  .input-card {
+    margin-top: 28px; padding: 26px; border-radius: var(--r2);
+    border: 1px solid rgba(0,212,255,.3); background: rgba(0,212,255,.05);
+  }
+  .input-card label {
+    display: block; font-weight: 700; font-size: 14px; margin-bottom: 10px;
+  }
+  .input-card label span { color: var(--cyan); }
+  textarea, input[type=text] {
+    width: 100%; background: var(--bg3); border: 1px solid var(--line);
+    color: var(--text); border-radius: 14px; padding: 13px 16px;
+    font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  textarea:focus, input[type=text]:focus { outline: none; border-color: var(--cyan); }
+  .input-hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .tip-note {
+    display: flex; gap: 8px; align-items: flex-start; margin-top: 14px;
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--line);
+    color: var(--muted); font-size: 12.5px; line-height: 1.55;
+  }
+  .tip-icon { flex-shrink: 0; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: sticky; top: 0; z-index: 40; margin-top: 26px;
+    padding: 12px 0; background: rgba(10,11,15,.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .progress-track {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .progress-track::-webkit-scrollbar { display: none; }
+  .progress-step {
+    flex: 1 0 auto; display: flex; align-items: center; gap: 7px;
+    padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    border: 1px solid var(--line); background: rgba(255,255,255,.03);
+    transition: .25s ease; text-decoration: none; cursor: pointer;
+  }
+  .progress-step .n {
+    width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.08);
+    display: grid; place-items: center; font-size: 10.5px; font-weight: 800; flex-shrink: 0;
+  }
+  .progress-step.active {
+    color: #050810; background: var(--cyan); border-color: var(--cyan);
+  }
+  .progress-step.active .n { background: rgba(5,8,16,.25); color: #050810; }
+  .progress-step.done { color: var(--cyan); border-color: rgba(0,212,255,.35); }
+  .progress-step.done .n { background: rgba(0,212,255,.18); color: var(--cyan); }
+
+  /* ── SECTION LABELS ── */
+  .stage-section { padding-top: 34px; scroll-margin-top: 76px; }
+  .section-title {
+    margin: 12px 0 4px; font-size: 22px; font-weight: 900; letter-spacing: -.02em;
+  }
+  .section-sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .badge-best {
+    display: inline-block; background: var(--cyan); color: #050810;
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px;
+  }
+  .time-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; color: var(--cyan);
+    background: rgba(0,212,255,.08); border: 1px solid rgba(0,212,255,.25);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+  }
+
+  /* ── VALUE BLOCK ("Что вы получите") ── */
+  .value-block {
+    border: 1px solid var(--line); background: var(--card);
+    border-radius: var(--r); padding: 20px 22px; margin-bottom: 18px;
+  }
+  .value-block h4 { margin: 0 0 12px; font-size: 13px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: .03em; }
+  .value-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .value-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .value-list .check { color: var(--green); flex-shrink: 0; font-weight: 900; }
+
+  /* ── PROMPT CARD ── */
+  .prompt-card {
+    border: 1px solid var(--line); background: var(--card);
+    border-radius: var(--r); padding: 22px; margin-bottom: 14px;
+  }
+  .prompt-card.hero-card {
+    border-color: rgba(0,212,255,.4);
+    background: linear-gradient(160deg, rgba(0,212,255,.08), rgba(255,255,255,.04));
+    box-shadow: var(--shadow);
+  }
+  .prompt-meta {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .prompt-num {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(0,212,255,.14); border: 1px solid rgba(0,212,255,.3);
+    color: var(--cyan); font-weight: 800; font-size: 13px;
+    display: grid; place-items: center;
+  }
+  .prompt-title { font-weight: 700; font-size: 15px; }
+  .prompt-where { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .prompt-text {
+    font-size: 14.5px; line-height: 1.65; color: var(--text);
+    background: rgba(0,0,0,.2); border-radius: 12px; padding: 16px;
+    white-space: pre-wrap;
+  }
+  .prompt-text .ph { color: var(--cyan); font-weight: 700; }
+  .copy-btn {
+    margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;
+    background: var(--cyan); color: #050810; border: none; cursor: pointer;
+    font-weight: 700; font-size: 13.5px; padding: 11px 18px; border-radius: 999px;
+    transition: .15s ease;
+  }
+  .copy-btn:hover { background: var(--cyan2); }
+  .copy-btn.copied { background: #1fbf75; color: #04170c; }
+
+  /* ── AI EXAMPLE ANSWER CARD ── */
+  .example-card {
+    border: 1px dashed rgba(179,137,249,.35); background: rgba(179,137,249,.06);
+    border-radius: var(--r); padding: 20px 22px; margin-bottom: 18px;
+  }
+  .example-label {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 800; color: var(--violet);
+    text-transform: uppercase; letter-spacing: .03em; margin-bottom: 12px;
+  }
+  .example-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .example-list li {
+    font-size: 13.5px; color: var(--muted); line-height: 1.55;
+    padding-left: 16px; position: relative;
+  }
+  .example-list li::before {
+    content: '›'; position: absolute; left: 0; color: var(--violet); font-weight: 900;
+  }
+  .example-note { margin-top: 12px; font-size: 12px; color: rgba(240,240,245,.4); font-style: italic; }
+
+  /* ── INSTRUCTION NOTE ── */
+  .note {
+    display: flex; gap: 10px; align-items: flex-start;
+    color: var(--muted); font-size: 13px; line-height: 1.55;
+    padding: 4px 4px 18px;
+  }
+  .note .ic { flex-shrink: 0; font-size: 15px; }
+
+  /* ── MINI INPUT (per-variant) ── */
+  .mini-input-wrap { margin-bottom: 16px; }
+  .mini-input-wrap label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--muted); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+
+  /* ── STRATEGY / BONUS ── */
+  .bonus-card {
+    border: 1px solid rgba(46,209,145,.3); background: rgba(46,209,145,.05);
+    border-radius: var(--r2); padding: 24px; margin: 18px 0;
+  }
+  .bonus-card h4 { margin: 0 0 10px; font-size: 14px; color: var(--green); }
+  .bonus-steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; line-height: 1.8; }
+
+  /* ── FOOTER CTA ── */
+  .cta-card {
+    margin: 50px 0 30px; padding: 32px; border-radius: var(--r2);
+    background: var(--card); border: 1px solid var(--line); text-align: center;
+  }
+  .cta-card h3 { font-size: 20px; margin: 0 0 10px; }
+  .cta-card p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .btn-primary {
+    display: inline-block; background: var(--cyan); color: #050810;
+    font-weight: 800; font-size: 14px; padding: 13px 26px; border-radius: 999px;
+    text-decoration: none;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 0 40px; }
+  .thanks-line { text-align: center; color: var(--muted); font-size: 14px; font-style: italic; margin: 0 0 6px; }
+  .footer-line1 { font-size: 13px; color: rgba(240,240,245,.45); margin-bottom: 8px; line-height: 1.5; }
+  .footer-name { font-weight: 800; font-size: 17px; color: var(--text); letter-spacing: -.01em; }
+  .footer-domain { color: var(--cyan); font-weight: 700; font-size: 14px; margin-top: 3px; letter-spacing: .01em; }
+
+  @media (max-width: 600px) {
+    .steps-strip { grid-template-columns: 1fr; }
+    .progress-step span.label { display: none; }
+    .progress-step { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand-mark">T</div>
+    <div>
+      <div class="brand-name">Татьяна Синельникова</div>
+      <div class="brand-sub">ИИ в бизнес — системно и безопасно</div>
+    </div>
+  </header>
+
+  <div class="eyebrow">Интерактивный бизнес-аудит</div>
+  <h1>Что ИИ уже видит<br>в <span class="accent">вашем бизнесе</span></h1>
+  <p class="lead">6 этапов. Вставьте данные о своём бизнесе один раз — и на выходе получите не разрозненные ответы, а единый план развития, как после сессии с консультантом.</p>
+
+  <div class="promise-banner">
+    <span class="promise-icon">⚡</span>
+    <span>За 20–30 минут вы получите аудит бизнеса, который обычно стоит десятки тысяч рублей.</span>
+  </div>
+
+  <div class="steps-strip">
+    <div class="step-chip"><b>Шаг 1</b>Заполните поле ниже — оно подставится во все промпты</div>
+    <div class="step-chip"><b>Шаг 2</b>Откройте один новый чат и не покидайте его до конца</div>
+    <div class="step-chip"><b>Шаг 3</b>Отправляйте промпты по порядку — нейросеть сама держит весь контекст</div>
+  </div>
+
+  <div class="input-card">
+    <label for="bizInput">Ваш сайт или короткое описание бизнеса <span>*</span></label>
+    <textarea id="bizInput" rows="2" placeholder="Например: https://mysite.ru — или: онлайн-школа английского для взрослых"></textarea>
+    <div class="input-hint">Подставится во все промпты ниже автоматически, пока вы печатаете. Ссылку лучше вставлять полностью, вместе с <b>https://</b>.</div>
+    <div class="tip-note">
+      <span class="tip-icon">💡</span>
+      <span>Если нейросеть не может открыть сайт по ссылке, просто вставьте текст главной страницы или краткое описание вашего бизнеса вместо ссылки. Гайд будет работать так же эффективно.</span>
+    </div>
+  </div>
+
+  <div class="bonus-card" style="margin-top:16px;">
+    <h4 style="color:var(--cyan);">📌 Как пользоваться</h4>
+    <ol class="bonus-steps">
+      <li>Откройте один новый чат в любой нейросети (ChatGPT, Claude, Gemini)</li>
+      <li>Выполняйте задания строго по порядку</li>
+      <li>Каждый следующий промпт отправляйте в этот же чат</li>
+      <li>Не удаляйте предыдущие ответы — они понадобятся для финальной стратегии</li>
+    </ol>
+    <p class="example-note" style="margin-top:10px;">⚠️ Новый чат нужен только в двух случаях: вы начинаете аудит другого бизнеса заново, или бесплатная модель перестала учитывать предыдущие ответы.</p>
+  </div>
+</div>
+
+<!-- ═══════════ PROGRESS BAR ═══════════ -->
+<div class="progress-wrap">
+  <div class="wrap">
+    <div class="progress-track" id="progressTrack">
+      <a class="progress-step" data-target="stage-1"><span class="n">1</span><span class="label">Аудит сайта</span></a>
+      <a class="progress-step" data-target="stage-2"><span class="n">2</span><span class="label">Конкуренты</span></a>
+      <a class="progress-step" data-target="stage-3"><span class="n">3</span><span class="label">Оффер</span></a>
+      <a class="progress-step" data-target="stage-4"><span class="n">4</span><span class="label">Прибыль</span></a>
+      <a class="progress-step" data-target="stage-5"><span class="n">5</span><span class="label">Гендиректор</span></a>
+      <a class="progress-step" data-target="stage-6"><span class="n">6</span><span class="label">Стратегия</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═══════════ STAGE 1 — АУДИТ САЙТА ═══════════ -->
+  <div class="stage-section" id="stage-1">
+    <div class="section-title">1. Аудит сайта</div>
+    <p class="section-sub">Взгляд на ваш сайт глазами реального клиента — критично и без прикрас.</p>
+    <div class="time-chip">⏱ ~3 минуты</div>
+
+    <div class="value-block">
+      <h4>Что вы получите</h4>
+      <ul class="value-list">
+        <li><span class="check">✓</span>10 конкретных причин, почему клиенты уходят без покупки</li>
+        <li><span class="check">✓</span>Взгляд на сайт глазами клиента, а не владельца</li>
+        <li><span class="check">✓</span>Готовый переписанный текст главного экрана</li>
+        <li><span class="check">✓</span>Понятный список приоритетов — что чинить в первую очередь</li>
+      </ul>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">1</div>
+        <div>
+          <div class="prompt-title">Аудит глазами клиента</div>
+          <div class="prompt-where">Первое сообщение в чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Проанализируй мой сайт как потенциальный клиент: {A}. Назови 10 причин, почему я могу не купить. Будь максимально критичным.">
+        Проанализируй мой сайт как потенциальный клиент: <span class="ph" data-var="A">[ВСТАВЬТЕ САЙТ ИЛИ ОПИСАНИЕ БИЗНЕСА ВЫШЕ]</span>. Назови 10 причин, почему я могу не купить. Будь максимально критичным.
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать промпт</button>
+    </div>
+
+    <div class="example-card">
+      <div class="example-label">🤖 Пример ответа ИИ (сокращённо)</div>
+      <ul class="example-list">
+        <li>Непонятно за 3 секунды, что вы продаёте — заголовок общий, без конкретики</li>
+        <li>Нет отзывов или кейсов на первом экране — доверия не хватает</li>
+        <li>Кнопка действия теряется среди остального текста</li>
+        <li>Не видно цены и что будет после заявки — клиент боится «подвоха»</li>
+        <li>Нет ответа на вопрос «почему именно вы», а не конкурент</li>
+      </ul>
+      <div class="example-note">Реальный ответ будет опираться на ваш сайт — это иллюстрация формата.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">2</div>
+        <div>
+          <div class="prompt-title">Переписать главный экран</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text">Теперь выступи как маркетолог. Перепиши главный экран сайта так, чтобы конверсия стала выше. Объясни, почему ты изменил каждый элемент.</div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════ STAGE 2 — КОНКУРЕНТЫ ═══════════ -->
+  <div class="stage-section" id="stage-2">
+    <div class="section-title">2. Конкуренты</div>
+    <p class="section-sub">Трезвый взгляд на рынок — что у конкурента сильнее, а где вы можете выиграть.</p>
+    <div class="time-chip">⏱ ~4 минуты</div>
+
+    <div class="value-block">
+      <h4>Что вы получите</h4>
+      <ul class="value-list">
+        <li><span class="check">✓</span>Список сильных сторон конкурента, которые стоит перенять</li>
+        <li><span class="check">✓</span>Слабые места конкурента, на которых можно выиграть</li>
+        <li><span class="check">✓</span>Конкретные идеи, чем ваше предложение может отличаться</li>
+        <li><span class="check">✓</span>Более трезвый взгляд на рынок, на котором вы работаете</li>
+      </ul>
+    </div>
+
+    <div class="mini-input-wrap">
+      <label for="compInput">Сайт конкурента</label>
+      <input type="text" id="compInput" placeholder="https://konkurent.ru">
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">3</div>
+        <div>
+          <div class="prompt-title">Сильные стороны конкурента</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Проанализируй сайт этого конкурента: {B}. Выпиши его сильные стороны.">
+        Проанализируй сайт этого конкурента: <span class="ph" data-var="B">[ВСТАВЬТЕ САЙТ КОНКУРЕНТА ВЫШЕ]</span>. Выпиши его сильные стороны.
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать промпт</button>
+    </div>
+
+    <div class="example-card">
+      <div class="example-label">🤖 Пример ответа ИИ (сокращённо)</div>
+      <ul class="example-list">
+        <li>Чёткий оффер на первом экране — понятно за секунду, что и для кого</li>
+        <li>Есть видео с отзывами реальных клиентов</li>
+        <li>Гарантия возврата денег снижает страх первой покупки</li>
+        <li>Понятная и простая структура цен, без «уточните у менеджера»</li>
+      </ul>
+      <div class="example-note">Реальный ответ будет опираться на сайт конкурента — это иллюстрация формата.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">4</div>
+        <div>
+          <div class="prompt-title">Как сделать лучше</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Теперь найди его слабые стороны и предложи, как мне сделать лучше, учитывая, что мой бизнес — это {A}.">
+        Теперь найди его слабые стороны и предложи, как мне сделать лучше, учитывая, что мой бизнес — это <span class="ph" data-var="A">[ВСТАВЬТЕ САЙТ ИЛИ ОПИСАНИЕ БИЗНЕСА ВЫШЕ]</span>.
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════ STAGE 3 — ОФФЕР ═══════════ -->
+  <div class="stage-section" id="stage-3">
+    <div class="section-title">3. Оффер</div>
+    <p class="section-sub">Что вы продаёте на самом деле — и почему клиент пока не спешит с заявкой.</p>
+    <div class="time-chip">⏱ ~3 минуты</div>
+
+    <div class="value-block">
+      <h4>Что вы получите</h4>
+      <ul class="value-list">
+        <li><span class="check">✓</span>Простыми словами — что вы на самом деле продаёте клиенту</li>
+        <li><span class="check">✓</span>Список мест, где предложение звучит непонятно</li>
+        <li><span class="check">✓</span>Переписанный текст оффера с фокусом на заявку</li>
+        <li><span class="check">✓</span>Ответ на вопрос, почему оффер пока не конвертит</li>
+      </ul>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">5</div>
+        <div>
+          <div class="prompt-title">Расшифровка вашего предложения</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Вот описание моей услуги: {A}. Объясни простыми словами, что я на самом деле продаю клиенту.">
+        Вот описание моей услуги: <span class="ph" data-var="A">[ВСТАВЬТЕ САЙТ ИЛИ ОПИСАНИЕ БИЗНЕСА ВЫШЕ]</span>. Объясни простыми словами, что я на самом деле продаю клиенту.
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать промпт</button>
+    </div>
+
+    <div class="example-card">
+      <div class="example-label">🤖 Пример ответа ИИ (сокращённо)</div>
+      <ul class="example-list">
+        <li>На самом деле вы продаёте не «курс», а уверенность и результат за понятный срок</li>
+        <li>Клиент платит за экономию времени, а не за сам процесс обучения</li>
+        <li>Скрытая ценность — снятие тревоги «а вдруг не получится»</li>
+      </ul>
+      <div class="example-note">Реальный ответ будет опираться на описание вашей услуги — это иллюстрация формата.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">6</div>
+        <div>
+          <div class="prompt-title">Переписать оффер</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text">Найди, что в моём предложении непонятно, и перепиши его так, чтобы клиент захотел оставить заявку.</div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════ STAGE 4 — ПРИБЫЛЬ ═══════════ -->
+  <div class="stage-section" id="stage-4">
+    <div class="section-title">4. Прибыль</div>
+    <p class="section-sub">Где в вашем прайсе уже спрятаны деньги, которые вы не забираете.</p>
+    <div class="time-chip">⏱ ~3 минуты</div>
+
+    <div class="value-block">
+      <h4>Что вы получите</h4>
+      <ul class="value-list">
+        <li><span class="check">✓</span>Список товаров или услуг с заниженной ценой</li>
+        <li><span class="check">✓</span>Готовые идеи для повышения среднего чека</li>
+        <li><span class="check">✓</span>Варианты комплектов и допродаж</li>
+        <li><span class="check">✓</span>План роста прибыли без привлечения новых клиентов</li>
+      </ul>
+    </div>
+
+    <div class="mini-input-wrap">
+      <label for="priceInput">Ваш прайс или список услуг с ценами</label>
+      <textarea id="priceInput" rows="3" placeholder="Например: Консультация — 3000 ₽&#10;Курс — 15000 ₽&#10;Сопровождение — 25000 ₽/мес"></textarea>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">7</div>
+        <div>
+          <div class="prompt-title">Недооценённые позиции</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Проанализируй мой прайс и найди товары или услуги, которые выглядят недооценёнными: {C}">
+        Проанализируй мой прайс и найди товары или услуги, которые выглядят недооценёнными: <span class="ph" data-var="C">[ВСТАВЬТЕ ПРАЙС ВЫШЕ]</span>
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать промпт</button>
+    </div>
+
+    <div class="example-card">
+      <div class="example-label">🤖 Пример ответа ИИ (сокращённо)</div>
+      <ul class="example-list">
+        <li>Услуга «сопровождение» стоит дешевле, чем время, которое вы на неё тратите</li>
+        <li>Разовая консультация могла бы стоить дороже — вы единственный, кто её проводит</li>
+        <li>Нет пакетного предложения — клиенты покупают по одной услуге вместо комплекта</li>
+      </ul>
+      <div class="example-note">Реальный ответ будет опираться на ваш прайс — это иллюстрация формата.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">8</div>
+        <div>
+          <div class="prompt-title">Рост прибыли без новых клиентов</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text">Предложи, как увеличить прибыль без привлечения новых клиентов: повышение среднего чека, комплекты, допродажи, пакеты услуг.</div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════ STAGE 5 — ГЕНДИРЕКТОР ═══════════ -->
+  <div class="stage-section" id="stage-5">
+    <div class="section-title">5. Гендиректор</div>
+    <p class="section-sub">Не просто текст, а управленческое решение — от лица человека, который рискует своими деньгами.</p>
+    <div class="time-chip">⏱ ~2 минуты</div>
+
+    <div class="value-block">
+      <h4>Что вы получите</h4>
+      <ul class="value-list">
+        <li><span class="check">✓</span>Взгляд на бизнес глазами человека, лично отвечающего за прибыль</li>
+        <li><span class="check">✓</span>Три приоритетных решения с объяснением, почему именно они</li>
+        <li><span class="check">✓</span>Ощущение управления бизнесом на уровне стратегии, а не задач</li>
+        <li><span class="check">✓</span>Мост к следующему этапу — сборке единого плана</li>
+      </ul>
+    </div>
+
+    <div class="prompt-card hero-card">
+      <span class="badge-best">★ Самый эффектный</span>
+      <div class="prompt-meta">
+        <div class="prompt-num">9</div>
+        <div>
+          <div class="prompt-title">Один день во главе моего бизнеса — с деньгами на кону</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Представь, что с завтрашнего дня ты — единственный владелец моего бизнеса: {A}. У тебя нет фиксированной зарплаты — ты зарабатываешь только процент от прибыли, и лично рискуешь своими деньгами, если бизнес не вырастет. За один день ты можешь изменить только три вещи. Какие решения ты примешь, чтобы как можно быстрее увеличить прибыль, и почему именно эти? Отвечай так, как отвечал бы человек, для которого это личные деньги, а не абстрактный совет.">
+        Представь, что с завтрашнего дня ты — единственный владелец моего бизнеса: <span class="ph" data-var="A">[ВСТАВЬТЕ САЙТ ИЛИ ОПИСАНИЕ БИЗНЕСА ВЫШЕ]</span>. У тебя нет фиксированной зарплаты — ты зарабатываешь только процент от прибыли, и лично рискуешь своими деньгами, если бизнес не вырастет. За один день ты можешь изменить только три вещи. Какие решения ты примешь, чтобы как можно быстрее увеличить прибыль, и почему именно эти? Отвечай так, как отвечал бы человек, для которого это личные деньги, а не абстрактный совет.
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать промпт</button>
+    </div>
+
+    <div class="example-card">
+      <div class="example-label">🤖 Пример ответа ИИ (сокращённо)</div>
+      <ul class="example-list">
+        <li>Решение 1: убрать самую слабую услугу из линейки — она отнимает время и не приносит денег</li>
+        <li>Решение 2: поднять цену на самую востребованную позицию на 20% — спрос это выдержит</li>
+        <li>Решение 3: ввести предоплату — сейчас часть выручки «зависает» из-за отмен</li>
+      </ul>
+      <div class="example-note">Реальный ответ будет опираться на ваш бизнес — это иллюстрация формата.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════ STAGE 6 — СТРАТЕГИЯ ═══════════ -->
+  <div class="stage-section" id="stage-6">
+    <div class="section-title">6. Стратегия развития бизнеса</div>
+    <p class="section-sub">Финальный этап: объедините все пять разборов в один план действий — прямо в этом же чате.</p>
+
+    <div class="bonus-card">
+      <h4>💡 Совет</h4>
+      <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6;">Ничего сохранять и никуда переносить не нужно. Продолжайте в том же чате, где выполняли этапы 1–5 — нейросеть уже знает весь контекст этой переписки и свяжет выводы сама.</p>
+    </div>
+
+    <div class="value-block">
+      <h4>Что вы получите</h4>
+      <ul class="value-list">
+        <li><span class="check">✓</span>Единый план развития, объединяющий все 5 разборов</li>
+        <li><span class="check">✓</span>Приоритизацию — что делать в первую очередь и с каким сроком</li>
+        <li><span class="check">✓</span>Документ, который можно показать команде или подрядчикам</li>
+      </ul>
+    </div>
+
+    <div class="prompt-card hero-card">
+      <div class="prompt-meta">
+        <div class="prompt-num">10</div>
+        <div>
+          <div class="prompt-title">Единая стратегия на 90 дней</div>
+          <div class="prompt-where">Продолжайте в этом же чате</div>
+        </div>
+      </div>
+      <div class="prompt-text" data-template="Используй все результаты, которые мы получили в этой переписке. Объедини их в единую стратегию развития моего бизнеса на ближайшие 90 дней. Удали повторяющиеся рекомендации. Расставь задачи по приоритету. Для каждой укажи ожидаемый эффект и примерный срок выполнения.">
+        Используй все результаты, которые мы получили в этой переписке. Объедини их в единую стратегию развития моего бизнеса на ближайшие 90 дней. Удали повторяющиеся рекомендации. Расставь задачи по приоритету. Для каждой укажи ожидаемый эффект и примерный срок выполнения.
+      </div>
+      <button class="copy-btn" data-copy-target="prev">📋 Скопировать промпт</button>
+    </div>
+
+    <p class="note"><span class="ic">⚠️</span>Если вы используете слабую бесплатную модель и она перестала учитывать предыдущие ответы — откройте новый чат, вставьте результаты предыдущих этапов и выполните этот промпт там.</p>
+  </div>
+
+  <div class="cta-card">
+    <h3>Понравился результат?</h3>
+    <p>Если этот аудит помог найти хотя бы одну идею, которая принесёт вам прибыль, представьте, что получится, когда ИИ начнёт работать во всех процессах компании.<br><br>Я помогаю предпринимателям внедрять ИИ системно: автоматизировать рутину, ускорять работу команды и находить новые точки роста.</p>
+    <a class="btn-primary" href="https://t.me/Sinelnikova_Tatyana" target="_blank" rel="noopener">Получить помощь во внедрении ИИ</a>
+  </div>
+
+  <p class="thanks-line">Спасибо, что доверили ИИ разобраться в вашем бизнесе.</p>
+
+  <footer>
+    <div class="footer-line1">Этот интерактивный бизнес-аудит разработан с заботой о вашем бизнесе.</div>
+    <div class="footer-name">Татьяна Синельникова</div>
+    <div class="footer-domain"><a href="https://sinelnikova.pro" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">sinelnikova.pro</a></div>
+  </footer>
+
+</div>
+
+<script>
+  const state = { A: '', B: '', C: '' };
+  const defaults = {
+    A: '[ВСТАВЬТЕ САЙТ ИЛИ ОПИСАНИЕ БИЗНЕСА ВЫШЕ]',
+    B: '[ВСТАВЬТЕ САЙТ КОНКУРЕНТА ВЫШЕ]',
+    C: '[ВСТАВЬТЕ ПРАЙС ВЫШЕ]'
+  };
+
+  function currentValue(key) {
+    return state[key] && state[key].trim() ? state[key].trim() : defaults[key];
+  }
+
+  function refreshDisplay() {
+    document.querySelectorAll('.ph[data-var]').forEach(span => {
+      const key = span.getAttribute('data-var');
+      const val = currentValue(key);
+      span.textContent = val;
+      span.style.color = (state[key] && state[key].trim()) ? 'var(--text)' : 'var(--cyan)';
+      span.style.fontWeight = (state[key] && state[key].trim()) ? '600' : '700';
+    });
+  }
+
+  document.getElementById('bizInput').addEventListener('input', e => {
+    state.A = e.target.value; refreshDisplay();
+  });
+  document.getElementById('compInput').addEventListener('input', e => {
+    state.B = e.target.value; refreshDisplay();
+  });
+  document.getElementById('priceInput').addEventListener('input', e => {
+    state.C = e.target.value; refreshDisplay();
+  });
+
+  function buildFinalText(card) {
+    const textEl = card.querySelector('.prompt-text');
+    const template = textEl.getAttribute('data-template');
+    if (!template) return textEl.textContent.trim();
+    return template.replace(/\{(\w+)\}/g, (m, key) => currentValue(key));
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.prompt-card');
+      const text = buildFinalText(card);
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      const old = btn.textContent;
+      btn.textContent = '✓ Скопировано';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+
+  refreshDisplay();
+
+  // ── Progress bar: click to scroll + scroll-spy active state ──
+  const stages = [...document.querySelectorAll('.stage-section')];
+  const steps = [...document.querySelectorAll('.progress-step')];
+
+  steps.forEach(step => {
+    step.addEventListener('click', () => {
+      const target = document.getElementById(step.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateProgress() {
+    const y = window.scrollY + 140;
+    let activeIdx = 0;
+    stages.forEach((s, i) => { if (s.offsetTop <= y) activeIdx = i; });
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === activeIdx);
+      step.classList.toggle('done', i < activeIdx);
+    });
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+</script>
+
+</body>
+</html>
